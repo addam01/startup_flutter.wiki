@@ -1,4 +1,4 @@
-# **This my 100 Days of Code challenge! **
+# **This my 100 Days of Code challenge!** #
 ## To learn Flutter in 100 days!
 
-# Day 1 (9/2)#
+[Day 1](https://github.com/addam01/startup_flutter/wiki/Day-1) 
