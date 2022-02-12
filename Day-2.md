@@ -101,7 +101,7 @@ switch (aColor) {
 ### Mixin
 * If you want a child class to have 2 different parents, you can mix them first into a Frakenstein class with the `with` keyword.
 ```dart
-class Student{
+class Student{ //Or you can replace class with mixin
  String studentName;
  String studentAge;
 
@@ -110,7 +110,7 @@ class Student{
  }
 }
 
-class Score{
+mixin Score{
  int position;
  int examScore;
 
