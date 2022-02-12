@@ -2,3 +2,5 @@
 ## To learn Flutter in 100 days!
 
 [Day 1](https://github.com/addam01/startup_flutter/wiki/Day-1) 
+
+[Day 2](https://github.com/addam01/startup_flutter/wiki/Day-2)
