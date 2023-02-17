@@ -2,27 +2,18 @@
 * All flutter app must have the `main.dart` class. Like manifest or the main thing to run flutter
 * In the `main.dart` will contain like
 ```dart
-void main() {
-  runApp(const MyApp());
-}
-
-class MyApp extends StatelessWidget {
-  const MyApp({Key? key}) : super(key: key);
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-       title: 'Welcome to Flutter',
-       home: Scaffold(
-         appBar: AppBar(
-           title: const Text('Welcome to Flutter'),
-         ),
-         body:const Center(
-           child: RandomWords(), //Uses the Stateful widget at the bottom
-         ),
-       ),
-     );
-  }
+void  main() => runApp(const  MyApp());
+class  MyApp  extends  StatelessWidget {
+	const  MyApp({Key? key}) : super(key: key);
+	return MaterialApp(
+		title: 'App Name',
+		home: Scaffold(
+			appBar: AppBar(
+				title: const Text('Flutter top bar name'),
+			),
+		body: Row();
+		)
+	);
 }
 ```
 
