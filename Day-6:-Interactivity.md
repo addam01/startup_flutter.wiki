@@ -55,3 +55,52 @@ Row(
       ],
     );
 ```
+
+### State Management: Widget Manage own State
+- The state `variable` is defined and managed in the Widget itself using `functions` to change the state and update the widget in the `build`
+- Example here is that the `SelfStateWidget` class:
+	- Returns the state handler of `_SelfStateWidget`
+	- Contains an `inputText` String
+	- Uses `handleChange` function to change the `inputText` value
+	- Has children of `TextField` that observe the `onChanged` value and calls the `handleChange` function
+	- Has children `Text` to display the value of `inputText`
+```dart
+class  SelfStateWidget  extends  StatefulWidget {
+	const  SelfStateWidget({Key? key}) : super(key: key);
+	@override
+	State<StatefulWidget> createState() => _SelfStateWidget();
+}
+
+class  _SelfStateWidget  extends  State<SelfStateWidget> {
+	String  inputText = '';
+
+	void  handleChange(String  newValue) {
+		setState(() {
+			inputText = newValue;
+		});
+	}
+
+	@override
+	Widget  build(BuildContext  context) {
+		return  Column(
+			mainAxisSize: MainAxisSize.min,
+			mainAxisAlignment: MainAxisAlignment.center,
+			children: [
+				Container(
+					padding: const  EdgeInsets.all(8),
+					child: TextField(
+					onChanged: (value) => handleChange(value),
+					),
+				),
+				Container(
+					padding: EdgeInsets.all(8),
+					child: Text('Text Input : $inputText',
+						style: TextStyle(
+							fontSize: 18, color: Colors.pink, fontWeight: FontWeight.w600),
+					),
+				)
+			],
+		);
+	}
+}
+```
