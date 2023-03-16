@@ -104,3 +104,55 @@ class  _SelfStateWidget  extends  State<SelfStateWidget> {
 	}
 }
 ```
+
+### State Lifecycle
+#### 1.  createState()
+When building a `StatefulWidget`, it immediately calls `createState()`
+```dart
+class MyHomePage extends StatefulWidget {
+  @override
+  _MyHomePageState createState() => new _MyHomePageState();
+}
+```
+
+#### 2. mounted = true
+All widgets have a `bool` `this.mounted` which is `true` when the `buildContext` is assigned. Helpful to use when want to check if the widget is loaded before `setState()`
+
+#### 3. initState()
+The first method called when widget is created, it is called only once. API load calling can be placed into here to get and set some variables.
+
+#### 4. didChangeDependencies()
+This method is called immediately after `initState()`, it is the first change you have to call `BuildContext.inheritFromWidgetOfExactType`. Which would make this `State` *'listen'* to changes of data from it's parent like network calls. You could use `Provider` package to do the same though.
+
+#### 5. build()
+The rendering part of the widget to UI. Requires `@override` and must return a `Widget`
+
+#### 6. didUpdateWidget(Widget oldWidget)
+Is called if parent Widget changes and has to rebuild the widget for new data. This method will re-run the `build()`again to rebuild the UI.
+```dart
+@override
+void didUpdateWidget(Widget oldWidget) {
+  if (oldWidget.importantProperty != widget.importantProperty) {
+    _init();
+  }
+}
+```
+
+#### 7. setState()
+Used to notify the framework that the data has changed and widget need to be re-built. `setState()` takes a callback that is **Not Async**.
+Example of a function that updates the value:
+```dart
+void updateProfile(String name){
+	setState(() => this.name = name);
+}
+```
+
+#### 8. deactivate()
+Rarely used. Called when `State` is removed from the tree, but might be reinserted before current frame change is finished.
+
+#### 9. dispose()
+Called when `State` object is permanently removed. This is where to unsubscribe and cancel all animation, streams, etc.
+
+#### 10. mounted = false
+
+Lifecycle docs taken from [here](https://flutterbyexample.com/lesson/stateful-widget-lifecycle)
